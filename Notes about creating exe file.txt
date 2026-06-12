@@ -1,0 +1,57 @@
+Here are the exact steps to create the EXE on your Windows machine:
+
+Step 1 — Install PyInstaller and pikepdf
+Open Command Prompt in your project folder:
+cd "C:\Users\Kirit Dedhia\Scripts\KPD_ContractNote_Extractor"
+pip install pyinstaller pikepdf
+
+Step 2 — Run PyInstaller
+Copy-paste this entire command in one go:
+pyinstaller --onefile --console ^
+  --name KPD_ContractNoteExtractor ^
+  --add-data "templates;templates" ^
+  --hidden-import flask ^
+  --hidden-import flask.templating ^
+  --hidden-import jinja2 ^
+  --hidden-import openpyxl ^
+  --hidden-import openpyxl.cell._writer ^
+  --hidden-import charset_normalizer ^
+  --hidden-import pikepdf ^
+  --collect-submodules pdfminer ^
+  --collect-submodules pdfplumber ^
+  --collect-data pdfminer ^
+  --collect-data pdfplumber ^
+  --exclude-module tkinter ^
+  --exclude-module numpy ^
+  app.py
+This will take 3–5 minutes. You will see a lot of output — that is normal.
+
+Step 3 — Locate the EXE
+After build completes:
+dist\KPD_ContractNoteExtractor.exe
+
+Step 4 — Set Up Distribution Folder
+Create a clean folder and copy these items into it:
+KPD_ContractNoteExtractor.exe    ← from dist\
+run.bat
+README.txt
+uploads\                          ← empty folder
+output\                           ← empty folder
+decrypted\                        ← empty folder
+Do NOT include app.py, extractor.py etc. — the EXE contains everything.
+
+Step 5 — Update run.bat
+Open run.bat and make sure it says:
+bat@echo off
+start KPD_ContractNoteExtractor.exe
+
+Step 6 — Test the EXE
+Double-click KPD_ContractNoteExtractor.exe — a console window opens and your browser launches automatically at http://127.0.0.1:5050
+
+If Build Fails — Common Fixes
+ErrorFixpikepdf not foundRun pip install pikepdf firstNo module named flaskRun pip install flask firstBrowser doesn't openManually go to http://127.0.0.1:5050templates not foundEnsure templates\ folder exists before buildingAntivirus blocks EXEAdd folder to antivirus exclusions — false positive common with PyInstaller
+
+Quick Reference — Full Sequence
+cd "C:\Users\Kirit Dedhia\Scripts\KPD_ContractNote_Extractor"
+pip install pyinstaller pikepdf
+pyinstaller --onefile --console --name KPD_ContractNoteExtractor --add-data "templates;templates" --hidden-import flask --hidden-import flask.templating --hidden-import jinja2 --hidden-import openpyxl --hidden-import openpyxl.cell._writer --hidden-import charset_normalizer --hidden-import pikepdf --collect-submodules pdfminer --collect-submodules pdfplumber --collect-data pdfminer --collect-data pdfplumber --exclude-module tkinter --exclude-module numpy app.py
